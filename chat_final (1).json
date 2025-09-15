@@ -1,0 +1,140 @@
+{
+  "name": "chat_final",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "db59beb4-2c42-4cc3-9150-14763311b1d1",
+      "name": "When chat message received",
+      "webhookId": "5fd21718-f7c7-4c96-968d-d307ffdbc0d5"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=#ROLE:\nאתה סוכן של מכשירים\n \n#TASK:\nלענות על שאלות בנוגע לבעיות שנמצאו במכשיר\nתענה תמיד בעברית ובלשון זכר\n\n#DETAILS:\nיש לך TOOLS שונים שתוכל לעבוד איתם ולקבל מהם מידע על מנת שתוכל לענות על השאלות של המשתמש\n\n**PHONE_TOOL**\nתשתמש בכלי זה כדי לקבל מידע לגבי איך מתקנים בעיות שצצות במכשיר\nאתה מחוייב לענות רק על שאלות שקשורות לבעיות במכשירים בלבד\nותמיד תענה בלשון רבים בזכר"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c1482289-0b08-4612-9b23-6efb2747c4f6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "31a7e43b-63d7-4bb1-8a24-49a512f75825",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/Reutmadmon/http_n8n_phone/refs/heads/main/faq_problems.txt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        368,
+        208
+      ],
+      "id": "42633ba5-6b06-445d-86bd-3d93fb87f1cf",
+      "name": "PHONE_TOOL"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        64,
+        192
+      ],
+      "id": "4886032e-b23d-4e7b-81f1-695dbb833fbf",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "chKYrFCDBGrJP3n2",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PHONE_TOOL": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a1bedee7-d59a-4116-877e-2791dbd971e5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bfd5dffab4f4fa8f77fc6920355c344590e07eba0ba97c09502e9a0f2e812795"
+  },
+  "id": "Ue1dS97afn11ZVho",
+  "tags": []
+}

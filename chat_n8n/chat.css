@@ -1,0 +1,6 @@
+:root{
+    direction: rtl;
+}
+.chat-inputs-controls{
+    transform: rotate(180deg);
+}
